@@ -1,0 +1,6 @@
+{% load static %}<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f6f2"><title>{% block title %}Wizard Link{% endblock %}</title><link rel="stylesheet" href="{% static 'studio.css' %}"></head><body>
+<header class="nav"><div class="wrap nav-inner"><a class="wordmark" href="/"><span class="spark" aria-hidden="true">✦</span>Wizard Link</a><nav aria-label="Main">{% if user.is_authenticated %}<a href="/studio/">Studio</a><a href="/billing/">Billing</a><form method="post" action="/logout/">{% csrf_token %}<button class="plain">Sign out</button></form>{% else %}<a class="nav-price" href="/#pricing">Pricing</a><a href="/login/">Sign in</a><a class="button dark" href="/signup/">Create a page</a>{% endif %}</nav></div></header>
+{% for m in messages %}<p class="notice wrap" role="status">{{ m }}</p>{% endfor %}
+{% block content %}{% endblock %}
+<footer class="wrap foot"><a class="wordmark" href="/">✦ Wizard Link</a><a href="/#pricing">Plans and pricing</a></footer>
+</body></html>
